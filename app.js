@@ -8,10 +8,7 @@ $('forward').onclick=()=>song.currentTime=Math.min(60,song.currentTime+10);
 $('rewind').onclick=()=>song.currentTime=Math.max(0,song.currentTime-10);
 seek.oninput=()=>song.currentTime=+seek.value;
 let last=0;
-song.ontimeupdate=()=>{const t=song.currentTime;seek.value=t;$('time').textContent=t>=59.96?'1:00':'0:'+String(Math.floor(t)).padStart(2,'0');bars.forEach((b,i)=>b.classList.toggle('on',i<=t/60*bars.length));const s=t>=24&&t<32?'第 24 秒，送你 24 颗星星。':t>58?'圣诞快乐，量子。记得拆信哦。':initial;if(wish.textContent!==s)wish.textContent=s;if(last<24&&t>=24&&t<26)burst();last=t};
-$('openLetter').onclick=()=>{$('letter').showModal();$('openLetter').querySelector('span').hidden=true};
-$('closeLetter').onclick=()=>$('letter').close();
-$('letter').onclick=e=>{if(e.target===$('letter'))e.target.close()};
+song.ontimeupdate=()=>{const t=song.currentTime;seek.value=t;$('time').textContent=t>=59.96?'1:00':'0:'+String(Math.floor(t)).padStart(2,'0');bars.forEach((b,i)=>b.classList.toggle('on',i<=t/60*bars.length));const s=t>=24&&t<32?'第 24 秒，送你 24 颗星星。':t>58?'圣诞快乐，量子。':initial;if(wish.textContent!==s)wish.textContent=s;if(last<24&&t>=24&&t<26)burst();last=t};
 const sky=document.querySelector('.sky');
 function star(x,y,size,type='twinkle'){sky.insertAdjacentHTML('beforeend','<svg style="left:'+x+'%;top:'+y+'%;width:'+size+'px;height:'+size+'px"><use href="#'+type+'"/></svg>');return sky.lastChild}
 [[6,25,27],[13,16,11],[53,17,28],[89,16,15],[94,37,29],[5,71,17],[44,84,22],[90,82,27],[79,90,12],[23,88,15],[58,66,12]].forEach((p,i)=>star(...p,i%2?'shine':'twinkle'));
